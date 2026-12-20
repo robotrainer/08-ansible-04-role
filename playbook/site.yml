@@ -1,0 +1,74 @@
+---
+- name: Install Clickhouse
+  hosts: clickhouse
+  become: true
+  handlers:
+    - name: Start clickhouse service
+      ansible.builtin.service:
+        name: clickhouse-server
+        state: started
+      tags:
+        - clickhouse
+        - start service
+
+  tasks:
+    - name: Get clickhouse distrib
+      ansible.builtin.get_url:
+        url: "https://packages.clickhouse.com/deb/pool/main/c/{{ item }}/{{ item }}_{{ clickhouse_version }}_amd64.deb"
+        dest: "/tmp/{{ item }}-{{ clickhouse_version }}_amd64.deb"
+        mode: '0644'
+      with_items: "{{ clickhouse_packages }}"
+      tags:
+        - clickhouse
+        - distr
+
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install clickhouse packages
+      ansible.builtin.apt:
+        deb: "/tmp/{{ item }}-{{ clickhouse_version }}_amd64.deb"
+      with_items: "{{ clickhouse_packages }}"
+      when: not ansible_check_mode
+      notify: Start clickhouse service
+      tags:
+        - clickhouse
+        - distr
+
+    - name: Flush handlers
+      ansible.builtin.meta: flush_handlers
+      tags:
+        - clickhouse
+        - start service
+
+    - name: Wait for clickhouse-server to be ready
+      ansible.builtin.wait_for:
+        host: localhost
+        port: 9000
+        delay: 10
+        timeout: 300
+      tags:
+        - clickhouse
+        - wait
+
+    - name: Create database
+      ansible.builtin.command: "clickhouse-client -q 'create database logs;'"
+      register: create_db
+      failed_when: create_db.rc != 0 and create_db.rc != 82
+      changed_when: create_db.rc == 0
+      tags:
+        - clickhouse
+        - db
+
+- name: Install Vector
+  hosts: vector
+  become: true
+  roles:
+    - vector-role
+
+- name: Install Lighthouse
+  hosts: lighthouse
+  become: true
+  roles:
+    - lighthouse-role

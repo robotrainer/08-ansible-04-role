@@ -1,0 +1,3 @@
+---
+lighthouse_host: "127.0.0.1"
+lighthouse_port: 3000

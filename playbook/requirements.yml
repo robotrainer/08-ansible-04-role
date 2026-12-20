@@ -1,0 +1,10 @@
+---
+- name: vector-role
+  src: git@github.com:robotrainer/vector-role.git
+  scm: git
+  version: v1.0.0
+
+- name: lighthouse-role
+  src: git@github.com:robotrainer/lighthouse-role.git
+  scm: git
+  version: 1.0.1

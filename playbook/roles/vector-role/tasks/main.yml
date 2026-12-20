@@ -1,0 +1,37 @@
+---
+- name: Get vector distrib
+  ansible.builtin.get_url:
+    url: "https://github.com/vectordotdev/vector/releases/download/v{{ vector_version }}/vector_{{ vector_version }}-1_amd64.deb"
+    dest: "/tmp/vector-{{ vector_version }}.deb"
+    mode: '0644'
+  tags:
+    - vector
+    - distr
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+
+- name: Install vector
+  ansible.builtin.apt:
+    deb: "/tmp/vector-{{ vector_version }}.deb"
+  when: not ansible_check_mode
+  tags:
+    - vector
+    - distr
+
+- name: Deploy vector configuration
+  ansible.builtin.template:
+    src: templates/vector.yaml.j2
+    dest: "{{ vector_config_path }}"
+    mode: '0644'
+  notify: Start vector service
+  tags:
+    - vector
+    - config
+
+- name: Flush handlers
+  ansible.builtin.meta: flush_handlers
+  tags:
+    - vector
+    - restartservice

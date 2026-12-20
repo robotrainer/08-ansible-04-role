@@ -1,0 +1,9 @@
+---
+- name: Start vector service
+  ansible.builtin.service:
+    name: vector
+    state: restarted
+  when: not ansible_check_mode
+  tags:
+    - vector
+    - restartservice
