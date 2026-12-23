@@ -1,7 +1,0 @@
----
-vector_version: "0.64.0"
-
-clickhouse_host: "127.0.0.1"
-
-lighthouse_port: 3000
-lighthouse_host: "127.0.0.1"

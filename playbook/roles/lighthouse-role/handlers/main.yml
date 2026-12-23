@@ -1,9 +1,0 @@
----
-- name: Restart Nginx
-  ansible.builtin.service:
-    name: nginx
-    state: restarted
-  when: not ansible_check_mode
-  tags:
-    - restartservice
-    - nginx
