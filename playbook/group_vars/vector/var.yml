@@ -1,4 +1,4 @@
 ---
-clickhouse_host: "51.250.64.74"
+clickhouse_host: "89.169.147.111"
 
-lighthouse_host: "89.169.155.80"
+lighthouse_host: "89.169.142.239"

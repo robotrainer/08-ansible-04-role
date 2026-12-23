@@ -2,12 +2,12 @@
 clickhouse:
   hosts:
     clickhouse-01:
-      ansible_host: "51.250.64.74"
+      ansible_host: "89.169.147.111"
 vector:
   hosts:
     vector-01:
-      ansible_host: "89.169.135.228"  
+      ansible_host: "84.201.135.189"  
 lighthouse:
   hosts:
     lighthouse-01:
-      ansible_host: "89.169.155.80"     
+      ansible_host: "89.169.142.239"     

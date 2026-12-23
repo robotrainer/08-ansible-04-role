@@ -1,4 +1,9 @@
 ---
+- name: clickhouse-role
+  src: git@github.com:robotrainer/clickhouse-role.git
+  scm: git
+  version: 1.0.0
+
 - name: vector-role
   src: git@github.com:robotrainer/vector-role.git
   scm: git
